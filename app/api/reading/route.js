@@ -38,6 +38,6 @@ export async function POST(req) {
     return Response.json(JSON.parse(stripJsonFences(raw)));
   } catch (err) {
     console.error('reading route error', err);
-    return Response.json({ error: 'Не удалось создать текст.', details: err.attempts || [err.message] }, { status: 500 });
+    return Response.json({ error: 'Не удалось создать текст.', details: process.env.NODE_ENV === 'production' ? undefined : err.attempts || [err.message] }, { status: 500 });
   }
 }

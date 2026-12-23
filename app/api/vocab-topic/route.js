@@ -39,6 +39,6 @@ export async function POST(req) {
     return Response.json(parsed);
   } catch (err) {
     console.error('vocab-topic error', err);
-    return Response.json({ error: 'Не удалось создать тему.', details: err.attempts || [err.message] }, { status: 500 });
+    return Response.json({ error: 'Не удалось создать тему.', details: process.env.NODE_ENV === 'production' ? undefined : err.attempts || [err.message] }, { status: 500 });
   }
 }

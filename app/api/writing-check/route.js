@@ -42,6 +42,6 @@ export async function POST(req) {
     return Response.json(JSON.parse(stripJsonFences(raw)));
   } catch (err) {
     console.error('writing-check error', err);
-    return Response.json({ error: 'Не удалось проверить.', details: err.attempts || [err.message] }, { status: 500 });
+    return Response.json({ error: 'Не удалось проверить.', details: process.env.NODE_ENV === 'production' ? undefined : err.attempts || [err.message] }, { status: 500 });
   }
 }

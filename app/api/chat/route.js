@@ -44,6 +44,6 @@ export async function POST(req) {
     return Response.json({ reply });
   } catch (err) {
     console.error('chat route error', err);
-    return Response.json({ error: 'Произошла ошибка.', details: err.attempts || [err.message] }, { status: 500 });
+    return Response.json({ error: 'Произошла ошибка.', details: process.env.NODE_ENV === 'production' ? undefined : err.attempts || [err.message] }, { status: 500 });
   }
 }

@@ -32,6 +32,6 @@ export async function POST(req) {
     return Response.json({ ...parsed, mode, level });
   } catch (err) {
     console.error('writing route error', err);
-    return Response.json({ error: 'Не удалось создать задание.', details: err.attempts || [err.message] }, { status: 500 });
+    return Response.json({ error: 'Не удалось создать задание.', details: process.env.NODE_ENV === 'production' ? undefined : err.attempts || [err.message] }, { status: 500 });
   }
 }
