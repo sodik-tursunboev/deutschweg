@@ -1,12 +1,12 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import { getStoredLevel } from '@/lib/level';
 import { useRouter } from 'next/navigation';
 import { BookOpen, BookOpenText, GraduationCap, Headphones, LayoutDashboard, MessageCircle, Mic, PenLine, X } from '@/components/ui/icons';
 import RobotMascot from '@/components/RobotMascot';
 import LevelSelector from '@/components/LevelSelector';
-import DashboardTab from '@/components/DashboardTab';
 import BasicsTab from '@/components/BasicsTab';
 import ChatTab from '@/components/ChatTab';
 import ReadingTab from '@/components/ReadingTab';
@@ -15,6 +15,10 @@ import SpeakingTab from '@/components/SpeakingTab';
 import WritingTab from '@/components/WritingTab';
 import VocabTab from '@/components/VocabTab';
 import AppShell from '@/components/AppShell';
+
+// Browser only: the tip, weekdays and lesson of the day come from today's date,
+// and a page prepared at build time would carry the date of the build.
+const DashboardTab = dynamic(() => import('@/components/DashboardTab'), { ssr: false, loading: () => <div className="min-h-screen" /> });
 
 const TABS = [
   { id: 'dashboard', title: 'Главная', sub: '', icon: LayoutDashboard },
